@@ -1,4 +1,4 @@
-ARG DEBIAN_VERSION=13.7
+ARG DEBIAN_VERSION=13.8
 
 FROM docker.io/gautada/debian:${DEBIAN_VERSION} as npm
 
