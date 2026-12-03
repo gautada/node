@@ -40,13 +40,14 @@ RUN /usr/sbin/usermod -l $USER $OLDUSER \
  && PASSWORD="$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 24)" \
  && printf '%s:%s\n' "$USER" "$PASSWORD" | /usr/sbin/chpasswd
 
-# ╭――――――――――――――――――╮
-# │ VERSION          │
-# ╰――――――――――――――――――╯
-# Overrides the base image's Debian version reporter, per debian's own
-# contract: container-version should print ONLY this layer's version.
+# ╭――――――――――――――――――――╮
+# │ CONTRACT           │
+# ╰――――――――――――――――――――╯
+# /usr/bin/container-test    — inherited from gautada/debian (symlink to container-health)
+# /usr/bin/container-version — returns the installed Node.js version
 COPY usr/bin/container-version /usr/bin/container-version
-RUN chmod 0755 /usr/bin/container-version
+RUN chmod 0755 /usr/bin/container-version \
+ && test -x /usr/bin/container-test
 
 # ╭――――――――――――――――――╮
 # │ HEALTH           │
