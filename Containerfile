@@ -4,7 +4,7 @@ FROM docker.io/gautada/debian:${DEBIAN_VERSION} as npm
 
 USER root
 
-ARG NODE_VERSION=24.x
+ARG NODE_VERSION=26.x
 # ╭――――――――――――――――――╮
 # │ METADATA         │
 # ╰――――――――――――――――――╯
@@ -21,6 +21,7 @@ LABEL org.opencontainers.image.license="Liscense"
 RUN apt-get update \
  && curl -fsSL https://deb.nodesource.com/setup_${NODE_VERSION} | bash - \
  && apt-get install -y --no-install-recommends nodejs \
+ && npm install -g corepack@0.36.0 \
  && corepack enable \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
