@@ -59,5 +59,4 @@ RUN chmod 0755 /usr/bin/container-version \
 # COPY etc/health.d/pythonversion-check /etc/health.d/pythonversion-check
 # RUN chmod 0755 /etc/health.d/pythonversion-check
 
-# hadolint ignore=DL3002
-USER root
+USER $USER
